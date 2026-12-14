@@ -10,3 +10,7 @@ Giữ nguyên bộ Excel đợt 08 trong `database/`. Mỗi thư mục quốc gi
 
 ## Kiểm thử
 Đã kiểm tra cấu trúc và số dòng Excel bằng Python. Chưa chạy được build/typecheck vì cache npm thiếu dependency.
+
+## Vercel
+
+Dùng Build Command `npm run build` để prebuild tạo JSON từ Excel. Runtime chỉ đọc JSON đã đóng gói. Khi sửa Excel cần build/deploy lại; khi chạy dev cần khởi động lại. Nếu Excel lỗi, build dừng và in tên file. Không dùng `next build` trực tiếp nếu muốn cập nhật dữ liệu.

@@ -1,6 +1,3 @@
-import type { NextConfig } from "next";
-const config: NextConfig = {
-  serverExternalPackages: ["exceljs"],
-  outputFileTracingIncludes: { "/*": ["./database/**/*"] },
-};
+import type { NextConfig } from 'next';
+const config: NextConfig = {};
 export default config;
