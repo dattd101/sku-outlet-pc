@@ -1,0 +1,1 @@
+Đợt 08 – bản bổ sung một phần, 14/12/2026. Thêm 12 model/biến thể từ nguồn hãng cho 3 thương hiệu (Lian Li, Thermalright, Kioxia). Còn 104 thương hiệu chưa khảo sát. Giá chưa xác minh, để trống. Không phải khảo sát đầy đủ 107 thương hiệu. Các file khác giữ nguyên.

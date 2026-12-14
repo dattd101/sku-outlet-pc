@@ -13,7 +13,11 @@ export const getBrands=cache(async ():Promise<Brand[]>=>{
   if(!dir.isDirectory())continue;
   for(const file of await readdir(path.join(root,dir.name))){
    if(!file.endsWith('.xlsx')||file.startsWith('~$'))continue;
-   const wb=new ExcelJS.Workbook(); await wb.xlsx.readFile(path.join(root,dir.name,file));
+   const wb=new ExcelJS.Workbook();
+   try { await wb.xlsx.readFile(path.join(root,dir.name,file)); } catch (error) {
+    console.error(`[database] Cannot read ${dir.name}/${file}`, error);
+    continue;
+   }
    const slug=hash(dir.name+'/'+file); const products:Product[]=[]; let name=file.slice(0,-5);
    for(const sheet of wb.worksheets){
     sheet.eachRow((row,i)=>{if(i===1)return; const t=(n:number)=>row.getCell(n).text.trim(); if(!t(3)&&!t(5))return;
